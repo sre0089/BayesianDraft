@@ -8,7 +8,7 @@ This folder has the longer user-facing notes behind BayesianDraft. The README is
 - [Recommendations](recommendations.md): how the model turns a live board into a pick suggestion.
 - [Simulation](simulation.md): draft simulations, path banks, and strategy comparison.
 - [Math And Methodology](math-methodology.md): a plain-English explanation of the scoring and strategy logic.
-- [Screenshots](screenshots.md): current TUI screenshots and capture notes.
+- [Screenshots](../README.md#screenshots): summary, rankings, and recommendations in the TUI.
 
 ## Running The Project
 

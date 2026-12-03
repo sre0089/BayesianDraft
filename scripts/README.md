@@ -34,7 +34,7 @@ These are small command-line helpers for local development and draft-day prep. M
 
 - `preflight.py`: draft-day readiness checks.
 - `league_report.py`: validates and summarizes the league config.
-- `privacy_scan.py`: catches real manager names in tracked-facing text.
+- `privacy_scan.py`: checks public league labels and optionally scans files for locally configured manager names.
 - `check_docs_index.py`: checks local Markdown links in `docs/README.md`.
 - `validate_local.py`: runs a few local readiness commands.
 - `ci_local.py`: runs the broader Python and web validation set.

@@ -1,20 +1,5 @@
 # Roadmap
 
-BayesianDraft is already usable as a local draft-room tool, but there are a few clear places where it can become easier to use and more statistically serious.
-
-## Working Now
-
-- Config-driven full-PPR scoring and 14-team snake draft settings.
-- Deterministic draft state with rosters, availability, undo/redo, edits, save, and load.
-- Synthetic fixture data for public tests.
-- Public/user-provided snapshot import paths.
-- Baseline rankings with VORP, tiers, ADP deltas, sleeper/fade signals, and exports.
-- Explainable recommendations with roster need, value, tier pressure, market value, and next-pick risk.
-- Path-bank support for faster draft-day opportunity-cost context.
-- Seeded draft simulations, strategy comparisons, roster balance reports, and rehearsal scenarios.
-- Local terminal UI, FastAPI app, and browser draft room.
-- Privacy scan, docs index check, local CI helper, and preflight scripts.
-
 ## Next Improvements
 
 - Make live pick entry even faster and harder to mess up.

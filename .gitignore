@@ -25,6 +25,7 @@ data/raw/*
 data/processed/*
 data/snapshots/*
 configs/leagues/*.local.yaml
+/configs/private-manager-names.txt
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/snapshots/.gitkeep

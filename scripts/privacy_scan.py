@@ -1,62 +1,47 @@
+import os
 import re
+import subprocess
 from pathlib import Path
 
-SKIP_DIRS = {
-    ".git",
-    ".mypy_cache",
-    ".pytest_cache",
-    ".ruff_cache",
-    "__pycache__",
-    "data/processed",
-    "data/raw",
-    "data/snapshots",
-    "dist",
-    "node_modules",
-}
+from bayesiandraft.config import load_league_config
 
-DENYLIST = [
-    "Man" + "esh",
-    "Jus" + "tin",
-    "Dav" + "id",
-    "Ar" + "jun",
-    "An" + "i",
-    "No" + "lan",
-    "Shre" + "yes",
-    "Kr" + "ish",
-    "Matt" + "hew",
-    "Sur" + "ya",
-    "Nay" + "an",
-    "Aad" + "arsh",
-    "Ar" + "yan",
-    "Sar" + "thak",
-]
+LOCAL_NAMES = Path("configs/private-manager-names.txt")
 
 
 def scan_repo(root: str | Path = ".") -> list[str]:
-    root_path = Path(root)
-    findings = []
-    patterns = [re.compile(rf"\b{re.escape(item)}\b", re.IGNORECASE) for item in DENYLIST]
-    for path in sorted(root_path.rglob("*")):
-        if not path.is_file() or _skipped(path):
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        for line_number, line in enumerate(text.splitlines(), start=1):
-            if any(pattern.search(line) for pattern in patterns):
-                findings.append(f"{path}:{line_number}")
-    return findings
-
-
-def _skipped(path: Path) -> bool:
-    path_text = path.as_posix()
-    if path.name.endswith(".local.yaml"):
-        return True
-    return any(
-        part in path.parts or f"/{part}/" in path_text or path_text.startswith(f"{part}/")
-        for part in SKIP_DIRS
+    root = Path(root)
+    files = subprocess.check_output(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root
     )
+    local_names = root / LOCAL_NAMES
+    names = local_names.read_text(encoding="utf-8").splitlines() if local_names.exists() else []
+    patterns = [
+        re.compile(rf"\b{re.escape(name.strip())}\b", re.IGNORECASE)
+        for name in names
+        if name.strip()
+    ]
+    findings = []
+    for entry in files.split(b"\0"):
+        if not entry:
+            continue
+        relative = Path(os.fsdecode(entry))
+        path = root / relative
+        if path.is_symlink() or not path.is_file() or relative == LOCAL_NAMES:
+            continue
+        if relative.parent == Path("configs/leagues") and relative.suffix == ".yaml":
+            league = load_league_config(path)
+            for slot, manager in enumerate(league.draft_order, start=1):
+                if manager.name != f"Manager {slot:02d}":
+                    findings.append(f"{relative}: unexpected manager label in draft slot {slot}")
+        if patterns:
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except UnicodeDecodeError:
+                continue
+            for number, line in enumerate(lines, start=1):
+                if any(pattern.search(line) for pattern in patterns):
+                    findings.append(f"{relative}:{number}")
+    return findings
 
 
 def main() -> None:
