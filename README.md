@@ -18,33 +18,29 @@ You enter picks as they happen. BayesianDraft keeps the board, rosters, and reco
 
 ## Quick Start
 
-Install dependencies:
+From the repository root, use Python 3.12 or later in a virtual environment.
+Install the Python package and start a terminal draft with the included sample players:
 
 ```bash
-pip install -e ".[dev]"
-npm install
-```
-
-Run the terminal draft room with the included synthetic fixture data:
-
-```bash
-PYTHONPATH=. python scripts/draft_tui.py
+python -m pip install -e .
+python -m scripts.draft_tui
 ```
 
 The fixture is only for trying the workflow. For a real draft, pull or import a player snapshot:
 
 ```bash
-PYTHONPATH=. python scripts/pull_dynastyprocess.py
-PYTHONPATH=. python scripts/draft_tui.py \
+python -m scripts.pull_dynastyprocess
+python -m scripts.draft_tui \
   --snapshot data/processed/dynastyprocess_rankings_2026.json
 ```
 
-Useful fixture smoke checks:
+### Browser draft room
+
+To run the web app, use Node.js 22 and start the development server from the repository root:
 
 ```bash
-PYTHONPATH=. python scripts/draft_summary.py
-PYTHONPATH=. python scripts/league_report.py
-PYTHONPATH=. python scripts/sim_benchmark.py
+npm ci
+npm run dev
 ```
 
 ## Draft Room Basics

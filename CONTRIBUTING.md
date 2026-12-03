@@ -18,18 +18,20 @@ Thanks for checking out BayesianDraft. This is a small local-first project, so t
 
 ## Local Checks
 
-Python:
+Install the Python development dependencies and run the backend checks:
 
 ```bash
+python -m pip install -e ".[dev]"
 pytest
 ruff check .
 mypy bayesiandraft apps/api/src scripts
 PYTHONPATH=. python scripts/privacy_scan.py
 ```
 
-Web:
+For the web app, run these from the repository root:
 
 ```bash
+npm ci
 npm test
 npm run lint
 npm --workspace apps/web run build
@@ -41,7 +43,26 @@ For a broader local sweep:
 PYTHONPATH=.:apps/api/src python scripts/ci_local.py
 ```
 
-## Public Safety
+To exercise the sample draft from the terminal, run:
+
+```bash
+python -m scripts.draft_summary
+python -m scripts.league_report
+python -m scripts.sim_benchmark
+```
+
+## Screenshots
+
+Use the public league configuration and sample players when capturing the terminal UI:
+
+```bash
+python -m scripts.draft_tui --league-config configs/leagues/espn_2026.yaml --no-autosave
+```
+
+Capture the Summary, Rankings, or Recommendations view and crop the image to the terminal.
+The README uses the PNGs in `docs/assets/`.
+
+## League privacy
 
 Please do not commit:
 
@@ -58,6 +79,11 @@ If you want the TUI to show your real league names, use a local ignored config s
 ```text
 configs/leagues/espn_2026.local.yaml
 ```
+
+The privacy check verifies the numbered manager labels in public league configurations.
+For a local name scan, put one name per line in the ignored
+`configs/private-manager-names.txt` and run `python -m scripts.privacy_scan`. Findings
+identify the file and line. Git-ignored local data is excluded.
 
 ## Pull Requests
 
