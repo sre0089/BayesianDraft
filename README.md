@@ -8,6 +8,39 @@ BayesianDraft is a local-first fantasy football draft assistant for live snake d
 
 You enter picks as they happen. BayesianDraft keeps the board, rosters, and recommendations updated, then explains why it likes a player instead of just handing you a static ranking.
 
+![Two states of the sample draft. Drafting Example RB One moves the board to pick 2 and changes the recommendation to Example WR One.](docs/draft.gif)
+
+**Try one pick.** Start the [terminal quickstart](#quick-start) with the bundled synthetic
+players. Press `d` on Example RB One. The available pool shrinks from 12 to 11 and
+Example WR One becomes the suggested pick. Press `u` to rewind. This tiny fixture
+illustrates a decision, not a complete season.
+
+<details>
+<summary>How the suggestion changes and how to simulate alternatives</summary>
+
+```mermaid
+flowchart LR
+  A[Record pick] --> B[Update available players and rosters]
+  B --> C[Score value, need and scarcity]
+  C --> D[Compare picking now with waiting]
+  D --> E[Recommendation and score breakdown]
+```
+
+After installation, run this short rehearsal from the repository root:
+
+```bash
+python -m scripts.analyze_draft_paths --simulations 8 --seed 11
+```
+
+The report separates manager results, next-position strategies and risk. In this fixture,
+the running back strategy leads by average value over replacement, while quarterback leads
+by average points. The metrics answer different questions. Eight paths are enough to
+explore the report, too few to estimate real draft odds.
+
+[Recommendation rules](docs/recommendations.md) · [Simulation assumptions](docs/simulation.md)
+
+</details>
+
 ## What It Helps With
 
 - Track a full draft with manual picks, undo/redo, save/load, and roster views.
