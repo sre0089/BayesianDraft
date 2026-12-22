@@ -4,16 +4,16 @@
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-BayesianDraft is a local-first fantasy football draft assistant for live snake drafts.
+Take a running back now or wait until the draft snakes back to you?
 
-You enter picks as they happen. BayesianDraft keeps the board, rosters, and recommendations updated, then explains why it likes a player instead of just handing you a static ranking.
+BayesianDraft tracks your fantasy football draft as you enter picks. It shows
+who's available, how each player fits your roster and what you might give up
+by waiting another round.
 
 ![Two states of the sample draft. Drafting Example RB One moves the board to pick 2 and changes the recommendation to Example WR One.](docs/draft.gif)
 
-**Try one pick.** Start the [terminal quickstart](#quick-start) with the bundled synthetic
-players. Press `d` on Example RB One. The available pool shrinks from 12 to 11 and
-Example WR One becomes the suggested pick. Press `u` to rewind. This tiny fixture
-illustrates a decision, not a complete season.
+In the [sample draft](#quick-start), press `d` on Example RB One.
+With 11 players left, Example WR One moves to the top. Press `u` to undo the pick.
 
 <details>
 <summary>How the suggestion changes and how to simulate alternatives</summary>
@@ -32,22 +32,15 @@ After installation, run this short rehearsal from the repository root:
 python -m scripts.analyze_draft_paths --simulations 8 --seed 11
 ```
 
-The report separates manager results, next-position strategies and risk. In this fixture,
-the running back strategy leads by average value over replacement, while quarterback leads
-by average points. The metrics answer different questions. Eight paths are enough to
-explore the report, too few to estimate real draft odds.
+Look at **Your Strategy Outcomes**. Taking a quarterback next gives the most
+projected points on average (312.5). Taking a running back gives fewer points
+(285) but a bigger advantage over a replacement at that position (100 vs. 17.5).
+That's why the two rankings disagree. These eight simulations use made-up
+players, so the percentages won't tell you your odds on draft day.
 
 [Recommendation rules](docs/recommendations.md) · [Simulation assumptions](docs/simulation.md)
 
 </details>
-
-## What It Helps With
-
-- Track a full draft with manual picks, undo/redo, save/load, and roster views.
-- See the best current pick from the live board.
-- Compare position-specific options when roster need and player value conflict.
-- Understand recommendations through value, need, tier, ADP, risk, and opportunity-cost breakdowns.
-- Run seeded simulations and path-bank analysis for extra draft-day context.
 
 ## Quick Start
 
@@ -106,7 +99,8 @@ BayesianDraft scores available players using:
 
 The full methodology is in [docs/math-methodology.md](docs/math-methodology.md). A more practical recommendation guide is in [docs/recommendations.md](docs/recommendations.md).
 
-## Screenshots
+<details>
+<summary>Terminal screenshots</summary>
 
 ### Summary
 
@@ -120,23 +114,13 @@ The full methodology is in [docs/math-methodology.md](docs/math-methodology.md).
 
 ![BayesianDraft recommendations view](docs/assets/tui-recommendations.png)
 
-## Project Layout
+</details>
 
-- `bayesiandraft/`: core Python engine.
-- `apps/api/`: local FastAPI app.
-- `apps/web/`: React/Vite draft room.
-- `configs/`: public-safe league config.
-- `data/`: synthetic fixtures plus ignored local data folders.
-- `docs/`: architecture, CLI, methodology, data, and simulation notes.
-- `scripts/`: local import, simulation, validation, and draft-room commands.
-- `tests/`: Python tests, with app-specific tests under `apps/`.
+## Before draft day
 
-## Current Limits
-
-- The main workflow is manual pick entry. ESPN sync is not required.
-- The committed player data is synthetic; real draft use needs an imported or pulled snapshot.
-- Availability, opponent behavior, and simulations are transparent baselines, not calibrated probabilities.
-- Large path banks are best generated before draft time.
+Import your player data and generate any large simulation banks ahead of time.
+You'll enter picks manually. The estimates of who's likely to be available
+depend on the opponent model and haven't been calibrated against real drafts.
 
 ## More Docs
 
